@@ -1,2 +1,2 @@
 # RockPaperSessior
-Rock, Paper ans Sessior 
+Rock, Paper and Sessior 
