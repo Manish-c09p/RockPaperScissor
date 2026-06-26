@@ -1,2 +1,2 @@
-# RockPaperSessior
-Rock, Paper and Sessior 
+# RockPaperScissor
+Rock, Paper and Scissor 
