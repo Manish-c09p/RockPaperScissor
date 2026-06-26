@@ -19,7 +19,7 @@ function getComputerChoice() {
 // getComputerChoice();
 
 function getHumanChoice(){
-    let choices = prompt("Rock, Paper or Scissors ?", "");
+    let choices = prompt("Rock, Paper or Scissor ?", "");
     let threeChoices = choices.toLowerCase();
     // alert(choices);
     if (threeChoices === "rock"){
