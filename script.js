@@ -85,19 +85,29 @@ function playRound(humanChoice, computerChoice){
 
 // playRound(humanSelection, computerSelection);
 
-function playGames(){
-    for (let i = 0; i < 5; i++){
-        const humanSelection = getHumanChoice();
-        const computerSelection = getComputerChoice();
-        playRound(humanSelection, computerSelection);
-    }
-    console.log("RESULT:");
-    if(humanScore > computerScore){
-            console.log("Congrates Human! You won the game");
-        } else if(humanScore === computerScore){
-            console.log("It's a tie!")
-           } else {
-            console.log("Congrates Computer! You won the game");
-        }
-}
-playGames();
+// function playGames(){
+//     for (let i = 0; i < 5; i++){
+//         const humanSelection = getHumanChoice();
+//         const computerSelection = getComputerChoice();
+//         playRound(humanSelection, computerSelection);
+//     }
+//     console.log("RESULT:");
+//     if(humanScore > computerScore){
+//             console.log("Congrates Human! You won the game");
+//         } else if(humanScore === computerScore){
+//             console.log("It's a tie!")
+//            } else {
+//             console.log("Congrates Computer! You won the game");
+//         }
+// }
+// playGames();
+
+
+const buttonContainer = document.querySelector("#buttonContainer");
+
+buttonContainer.addEventListener("click", (e) => {
+    const humanSelection = getHumanChoice();
+    const computerSelection = getComputerChoice();
+
+    playRound(humanSelection, computerSelection);
+});
