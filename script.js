@@ -1,7 +1,7 @@
 console.log("Just Checking!");
 
-let humanScore = 0;
-let computerScore = 0;
+let humanS = 0;
+let computerS = 0;
 
 function getComputerChoice() {
     const randomNumber = Math.floor(Math.random() * 3);
@@ -14,9 +14,9 @@ function getComputerChoice() {
     }
 }
 
-const rock = document.getElementById("rock");
-const paper = document.getElementById("paper");
-const scissor = document.getElementById("scissor");
+const rock = document.querySelector("#rock");
+const paper = document.querySelector("#paper");
+const scissor = document.querySelector("#scissor");
 
 function getHumanChoice() {
     if (rock) {
@@ -32,47 +32,55 @@ rock.addEventListener("click", getHumanChoice);
 paper.addEventListener("click", getHumanChoice);
 scissor.addEventListener("click", getHumanChoice);
 
+const humanScore = document.querySelector("#humanScore");
+const computerScore = document.querySelector("#computerScore");
+const message = document.querySelector("#message");
+
+function updateScore(){
+    humanScore.textContent = `Human Score: ${humanS}`;
+    computerScore.textContent = `Computer Score: ${computerS}`;
+}
+
 function playRound(humanChoice, computerChoice) {
 
     if (humanChoice === "rock" && computerChoice === "scissor") {
-        // return "You Win! Rock beats Scissor";
+        message.textContent = "You Win! Rock beats Scissor";
         console.log("You Win! Rock beats Scissor");
-        humanScore++;
+        humanS++;
     } else if (humanChoice === "rock" && computerChoice === "paper") {
-        // return "You Lost! Paper beats Rock";
+        message.textContent = "You Lost! Paper beats Rock";
         console.log("You Lost! Paper beats Rock");
-        computerScore++;
+        computerS++;
     } else if (humanChoice === "rock" && computerChoice === "rock") {
         console.log("It's a tie! So knock it off and go for another round");
-        // return "It's a tie! So knock it off and go for another round";
+        message.textContent = "It's a tie! So knock it off and go for another round";
     } else if (humanChoice === "paper" && computerChoice === "scissor") {
-        // return "You Lost! Scissor beats Paper";
+        message.textContent = "You Lost! Scissor beats Paper";
         console.log("You Lost! Scissor beats Paper");
-        computerScore++;
+        computerS++;
     } else if (humanChoice === "paper" && computerChoice === "rock") {
-        // return "You Win! Paper beats Rock";
+        message.textContent = "You Win! Paper beats Rock";
         console.log("You Win! Paper beats Rock");
-        humanScore++;
+        humanS++;
     } else if (humanChoice === "paper" && computerChoice === "paper") {
-        // return "It's a tie! So knock it off and go for another round";
+        message.textContent = "It's a tie! So knock it off and go for another round";
         console.log("It's a tie! So knock it off and go for another round");
     } else if (humanChoice === "scissor" && computerChoice === "paper") {
-        // return "You Win! Scissor beats Paper";
+        message.textContent = "You Win! Scissor beats Paper";
         console.log("You Win! Scissor beats Paper");
-        humanScore++;
+        humanS++;
     } else if (humanChoice === "scissor" && computerChoice === "rock") {
-        // return "You Lost! Rock beats Scissor";
+        message.textContent = "You Lost! Rock beats Scissor";
         console.log("You Lost! Rock beats Scissor");
-        computerScore++;
-    } else if (humanChoice === "scissor" && computerChoice === "scissor") {
-        // return "It's a tie! So knock it off and go for another round";
-        console.log("It's a tie! So knock it off and go for another round");
+        computerS++;
     } else {
-        // return "Try to enter valuable value rather than just playing around";
-        console.log("Don't play around!");
+        message.textContent = "It's a tie! So knock it off and go for another round";
+        console.log("It's a tie! So knock it off and go for another round");
     }
-    console.log(`Your Score ${humanScore}`);
-    console.log(`Computer Score ${computerScore}`);
+
+    console.log(`Your Score ${humanS}`);
+    console.log(`Computer Score ${computerS}`);
+    updateScore();
 
 }
 
@@ -107,3 +115,5 @@ buttonContainer.addEventListener("click", (e) => {
 
     playRound(humanSelection, computerSelection);
 });
+
+
