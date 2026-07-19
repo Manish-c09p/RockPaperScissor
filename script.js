@@ -2,6 +2,8 @@ console.log("Just Checking!");
 
 let humanS = 0;
 let computerS = 0;
+let updateRound = 0;
+
 
 function getComputerChoice() {
     const randomNumber = Math.floor(Math.random() * 3);
@@ -34,9 +36,11 @@ scissor.addEventListener("click", () => {
     playRound("scissor", computersChoice);
 });
 
+
 const humanScore = document.querySelector("#humanScore");
 const computerScore = document.querySelector("#computerScore");
 const message = document.querySelector("#message");
+const winner = document.querySelector("#winner");
 
 function updateScore(){
     humanScore.textContent = `Human Score: ${humanS}`;
@@ -84,6 +88,19 @@ function playRound(humanChoice, computerChoice) {
     console.log(`Computer Score ${computerS}`);
     updateScore();
 
+    updateRound++;
+
+    if (updateRound >= 5){
+        message.textContent = "Game Over! Boy";
+        if(humanS > computerS){
+            winner.textContent = `You Won! Your Score: ${humanS} and Computer Score: ${computerS}`;
+        } else if(computerS > humanS) {
+            winner.textContent = `Better luck next time! Computer Score: ${computerS} and Your Score: ${humanS}`;
+        } else {
+            winner.textContent = "It's a tie!";
+        }
+    }
+
 }
 
 // const humanSelection = getHumanChoice();
@@ -98,9 +115,9 @@ function playRound(humanChoice, computerChoice) {
 //         playRound(humanSelection, computerSelection);
 //     }
 //     console.log("RESULT:");
-//     if(humanScore > computerScore){
+//     if(humanS > computerS){
 //             console.log("Congrates Human! You won the game");
-//         } else if(humanScore === computerScore){
+//         } else if(humanS === computerS){
 //             console.log("It's a tie!")
 //            } else {
 //             console.log("Congrates Computer! You won the game");
