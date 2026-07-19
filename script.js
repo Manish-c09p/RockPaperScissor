@@ -14,23 +14,25 @@ function getComputerChoice() {
     }
 }
 
+const buttonContainer = document.querySelector("#buttonContainer");
 const rock = document.querySelector("#rock");
 const paper = document.querySelector("#paper");
 const scissor = document.querySelector("#scissor");
 
-function getHumanChoice() {
-    if (rock) {
-        return "rock";
-    } else if (paper) {
-        return "paper";
-    } else {
-        return "scissor";
-    }
-}
+// Code below is basically the human choice
 
-rock.addEventListener("click", getHumanChoice);
-paper.addEventListener("click", getHumanChoice);
-scissor.addEventListener("click", getHumanChoice);
+rock.addEventListener("click", () => {
+    const computersChoice = getComputerChoice();
+    playRound("rock", computersChoice);
+});
+paper.addEventListener("click", () => {
+    const computersChoice = getComputerChoice();
+    playRound("paper", computersChoice);
+});
+scissor.addEventListener("click", () => {
+    const computersChoice = getComputerChoice();
+    playRound("scissor", computersChoice);
+});
 
 const humanScore = document.querySelector("#humanScore");
 const computerScore = document.querySelector("#computerScore");
@@ -107,13 +109,11 @@ function playRound(humanChoice, computerChoice) {
 // playGames();
 
 
-const buttonContainer = document.querySelector("#buttonContainer");
+// buttonContainer.addEventListener("click", (e) => {
+//     const humanSelection = getHumanChoice();
+//     const computerSelection = getComputerChoice();
 
-buttonContainer.addEventListener("click", (e) => {
-    const humanSelection = getHumanChoice();
-    const computerSelection = getComputerChoice();
-
-    playRound(humanSelection, computerSelection);
-});
+//     playRound(humanSelection, computerSelection);
+// });
 
 
