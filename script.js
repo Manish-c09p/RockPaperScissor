@@ -1,8 +1,18 @@
-console.log("Just Checking!");
-
+console.log("SCRIPT FILE LOADED");
 let humanS = 0;
 let computerS = 0;
 let updateRound = 0;
+
+const buttonContainer = document.querySelector("#buttonContainer");
+const rock = document.querySelector("#rock");
+const paper = document.querySelector("#paper");
+const scissor = document.querySelector("#scissor");
+const humanScore = document.querySelector("#humanScore");
+const computerScore = document.querySelector("#computerScore");
+const message = document.querySelector("#message");
+const winner = document.querySelector("#winner");
+const resetButton = document.querySelector("#resetButton");
+const gameOver = document.querySelector("#gameOver");
 
 
 function getComputerChoice() {
@@ -15,11 +25,6 @@ function getComputerChoice() {
         return "scissor";
     }
 }
-
-const buttonContainer = document.querySelector("#buttonContainer");
-const rock = document.querySelector("#rock");
-const paper = document.querySelector("#paper");
-const scissor = document.querySelector("#scissor");
 
 // Code below is basically the human choice
 
@@ -37,17 +42,14 @@ scissor.addEventListener("click", () => {
 });
 
 
-const humanScore = document.querySelector("#humanScore");
-const computerScore = document.querySelector("#computerScore");
-const message = document.querySelector("#message");
-const winner = document.querySelector("#winner");
-
 function updateScore(){
-    humanScore.textContent = `Human Score: ${humanS}`;
+    humanScore.textContent = `Your Score: ${humanS}`;
     computerScore.textContent = `Computer Score: ${computerS}`;
 }
 
 function playRound(humanChoice, computerChoice) {
+
+    console.log("playRound CALLED with:", humanChoice, computerChoice);
 
     if (humanChoice === "rock" && computerChoice === "scissor") {
         message.textContent = "You Win! Rock beats Scissor";
@@ -88,49 +90,39 @@ function playRound(humanChoice, computerChoice) {
     console.log(`Computer Score ${computerS}`);
     updateScore();
 
+    console.log("updateRound is:", updateRound);
+
     updateRound++;
 
-    if (updateRound >= 5){
-        message.textContent = "Game Over! Boy";
+    if (humanS === 5 || computerS === 5){
+        console.log("GUARD FIRED - returning early");
+        gameOver.textContent = "Game Over! Boy";
         if(humanS > computerS){
             winner.textContent = `You Won! Your Score: ${humanS} and Computer Score: ${computerS}`;
         } else if(computerS > humanS) {
             winner.textContent = `Better luck next time! Computer Score: ${computerS} and Your Score: ${humanS}`;
         } else {
-            winner.textContent = "It's a tie!";
+            winner.textContent = "It's a tie.";
         }
+        return;
     }
 
 }
 
-// const humanSelection = getHumanChoice();
-// const computerSelection = getComputerChoice();
+function resetGame (){
+    
+    humanS = 0;
+    computerS = 0;
+    updateRound = 0;
+    gameOver.textContent = "";
+    winner.textContent = "";
+    message.textContent = "";
+    humanScore.textContent = `Your Score: ${humanS}`;
+    computerScore.textContent = `Computer Score: ${computerS}`;
 
-// playRound(humanSelection, computerSelection);
+}
 
-// function playGames(){
-//     for (let i = 0; i < 5; i++){
-//         const humanSelection = getHumanChoice();
-//         const computerSelection = getComputerChoice();
-//         playRound(humanSelection, computerSelection);
-//     }
-//     console.log("RESULT:");
-//     if(humanS > computerS){
-//             console.log("Congrates Human! You won the game");
-//         } else if(humanS === computerS){
-//             console.log("It's a tie!")
-//            } else {
-//             console.log("Congrates Computer! You won the game");
-//         }
-// }
-// playGames();
+resetButton.addEventListener("click", resetGame);
 
-
-// buttonContainer.addEventListener("click", (e) => {
-//     const humanSelection = getHumanChoice();
-//     const computerSelection = getComputerChoice();
-
-//     playRound(humanSelection, computerSelection);
-// });
 
 
