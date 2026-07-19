@@ -1,4 +1,3 @@
-console.log("SCRIPT FILE LOADED");
 let humanS = 0;
 let computerS = 0;
 let updateRound = 0;
@@ -49,53 +48,44 @@ function updateScore(){
 
 function playRound(humanChoice, computerChoice) {
 
-    console.log("playRound CALLED with:", humanChoice, computerChoice);
-
     if (humanChoice === "rock" && computerChoice === "scissor") {
         message.textContent = "You Win! Rock beats Scissor";
-        console.log("You Win! Rock beats Scissor");
+        
         humanS++;
     } else if (humanChoice === "rock" && computerChoice === "paper") {
         message.textContent = "You Lost! Paper beats Rock";
-        console.log("You Lost! Paper beats Rock");
+        
         computerS++;
     } else if (humanChoice === "rock" && computerChoice === "rock") {
-        console.log("It's a tie! So knock it off and go for another round");
+        
         message.textContent = "It's a tie! So knock it off and go for another round";
     } else if (humanChoice === "paper" && computerChoice === "scissor") {
         message.textContent = "You Lost! Scissor beats Paper";
-        console.log("You Lost! Scissor beats Paper");
+        
         computerS++;
     } else if (humanChoice === "paper" && computerChoice === "rock") {
         message.textContent = "You Win! Paper beats Rock";
-        console.log("You Win! Paper beats Rock");
+        
         humanS++;
     } else if (humanChoice === "paper" && computerChoice === "paper") {
         message.textContent = "It's a tie! So knock it off and go for another round";
-        console.log("It's a tie! So knock it off and go for another round");
+        
     } else if (humanChoice === "scissor" && computerChoice === "paper") {
         message.textContent = "You Win! Scissor beats Paper";
-        console.log("You Win! Scissor beats Paper");
+        
         humanS++;
     } else if (humanChoice === "scissor" && computerChoice === "rock") {
         message.textContent = "You Lost! Rock beats Scissor";
-        console.log("You Lost! Rock beats Scissor");
+        
         computerS++;
     } else {
         message.textContent = "It's a tie! So knock it off and go for another round";
-        console.log("It's a tie! So knock it off and go for another round");
+        
     }
 
-    console.log(`Your Score ${humanS}`);
-    console.log(`Computer Score ${computerS}`);
     updateScore();
 
-    console.log("updateRound is:", updateRound);
-
-    updateRound++;
-
     if (humanS === 5 || computerS === 5){
-        console.log("GUARD FIRED - returning early");
         gameOver.textContent = "Game Over! Boy";
         if(humanS > computerS){
             winner.textContent = `You Won! Your Score: ${humanS} and Computer Score: ${computerS}`;
@@ -113,7 +103,6 @@ function resetGame (){
     
     humanS = 0;
     computerS = 0;
-    updateRound = 0;
     gameOver.textContent = "";
     winner.textContent = "";
     message.textContent = "";
